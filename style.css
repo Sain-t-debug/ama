@@ -1,0 +1,196 @@
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #000;
+  color: #f4f4f4;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+.serif { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ---------- floating nav ---------- */
+.nav {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 99px;
+  background: rgba(28, 28, 28, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.nav a { color: inherit; text-decoration: none; padding: 8px 12px; border-radius: 99px; opacity: 0.85; }
+.nav a.cta { background: #f4f4f4; color: #000; opacity: 1; font-weight: 500; }
+.brand { display: flex; align-items: center; gap: 8px; padding: 2px 12px 2px 4px; font-weight: 500; }
+.logo {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border: 1.5px solid currentColor; border-radius: 8px;
+  font-family: "JetBrains Mono", monospace; font-size: 0.62rem;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  --split: 50%;                       /* script.js updates this */
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, #000 var(--split), #f7f7f7 var(--split));
+}
+/* thin divider line */
+.hero::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: var(--split);
+  width: 1px; background: rgba(128, 128, 128, 0.45);
+  pointer-events: none;
+}
+/* soft light from the top */
+.hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%);
+  pointer-events: none;
+}
+
+/* text flips colour automatically over the black / white halves */
+.hero-content {
+  position: relative; z-index: 2;
+  width: 100%;
+  padding: 100px 20px 80px;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 22px; padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(128, 128, 128, 0.28);
+  font-size: 0.78rem;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #2fd35a; }
+
+h1 {
+  position: relative;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 6.4vw, 3.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+h1 .mono { display: block; font-family: "JetBrains Mono", monospace; }
+h1 .serif { display: block; font-size: 1.08em; }
+.amp {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(3rem, 14vw, 5.8rem);
+  opacity: 0.18; z-index: -1;
+}
+
+.sub { margin: 22px 0 0; font-size: clamp(0.9rem, 2.4vw, 1.02rem); }
+.word { display: inline-block; font-size: 1.15em; transition: opacity 0.35s, transform 0.35s; }
+.word.out { opacity: 0; transform: translateY(8px); }
+
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 26px;
+  border-radius: 99px;
+  background: rgba(128, 128, 128, 0.28);
+  color: inherit; text-decoration: none;
+  font-size: 0.86rem; font-weight: 400;
+  transition: transform 0.15s, background 0.2s;
+}
+.btn-main { background: #fff; color: #000; font-weight: 500; }
+.btn:active { transform: scale(0.94); }
+
+/* draggable split handle (touch friendly) */
+.handle {
+  position: absolute; z-index: 3;
+  left: var(--split); top: 78%;
+  transform: translate(-50%, -50%);
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: #fff; color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 1.05rem;
+  cursor: ew-resize;
+  touch-action: none;              /* lets a finger drag the handle without scrolling the page */
+  user-select: none;
+}
+
+.scroll {
+  position: absolute; z-index: 2;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: 50%; transform: translateX(-50%);
+  padding: 8px 16px;
+  color: #fff; mix-blend-mode: difference;
+  text-decoration: none; font-size: 1.2rem;
+}
+
+.next { padding: 120px 20px; text-align: center; color: #8f8f8f; }
+
+/* ---------- animation ---------- */
+@keyframes rv { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.rv { opacity: 0; animation: rv 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: calc(var(--i) * 0.12s + 0.4s); }
+
+@media (hover: hover) {
+  .btn:hover { background: rgba(128, 128, 128, 0.45); }
+  .btn-main:hover { background: #e6e6e6; }
+  .nav a:hover { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; animation: none; }
+  .word { transition: none; }
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1023px) {
+  .hero-content { padding-top: 110px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  .brand-name, .hide-sm { display: none; }
+  .brand { padding-right: 6px; }
+  .hero-content { padding: 96px 16px 90px; }
+  .eyebrow { margin-bottom: 18px; }
+  .sub { margin-top: 18px; }
+  .actions { margin-top: 24px; }
+  .btn { flex: 1 1 140px; max-width: 220px; }
+  .handle { top: 82%; width: 52px; height: 52px; }   /* bigger target for thumbs */
+}
+
+/* ---------- small phones ---------- */
+@media (max-width: 360px) {
+  .nav { font-size: 0.74rem; }
+  .nav a { padding: 8px 9px; }
+}
+
+/* ---------- landscape phones ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { min-height: auto; }
+  .hero-content { padding: 84px 20px 60px; }
+  .scroll { display: none; }
+  .handle { top: 88%; }
+}

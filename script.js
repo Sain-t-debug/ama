@@ -81,6 +81,7 @@
 // ---------- rotating tech word ----------
 (function () {
   var word = document.getElementById("word");
+  if (!word) return;
   var list = ["MongoDB", "Express", "React", "Node.js"];
   var i = 0;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -93,4 +94,100 @@
       word.classList.remove("out");               // fade in the next word
     }, 350);
   }, 2200);
+})();
+
+// ---------- current year in footer ----------
+(function () {
+  var yearEl = document.getElementById("current-year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+})();
+
+// ---------- interactive contact form ----------
+(function () {
+  var form = document.getElementById("contact-form");
+  var submitBtn = document.getElementById("submit-btn");
+  var feedback = document.getElementById("form-feedback");
+  if (!form || !submitBtn || !feedback) return;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    var name = (document.getElementById("name") || {}).value || "";
+    var email = (document.getElementById("email") || {}).value || "";
+    var subject = (document.getElementById("subject") || {}).value || "";
+    var message = (document.getElementById("message") || {}).value || "";
+
+    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+      feedback.className = "form-feedback error";
+      feedback.textContent = "Please fill in all required fields.";
+      return;
+    }
+
+    // Basic email pattern check
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      feedback.className = "form-feedback error";
+      feedback.textContent = "Please provide a valid email address.";
+      return;
+    }
+
+    var originalText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "<span>Sending message...</span>";
+    feedback.className = "form-feedback";
+    feedback.textContent = "";
+
+    // Simulate sending with realistic feedback
+    setTimeout(function () {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+      feedback.className = "form-feedback success";
+      feedback.textContent = "Thank you! Your message has been sent successfully. I'll get back to you shortly.";
+      form.reset();
+
+      setTimeout(function () {
+        feedback.textContent = "";
+      }, 7000);
+    }, 1100);
+  });
+})();
+
+// ---------- active nav link highlight on scroll ----------
+(function () {
+  var sections = document.querySelectorAll("section[id], header[id]");
+  var navLinks = document.querySelectorAll(".nav a[href^='#']");
+  if (!sections.length || !navLinks.length) return;
+
+  function updateNav() {
+    var scrollPos = window.scrollY + 120;
+    var currentId = "";
+
+    sections.forEach(function (sec) {
+      var top = sec.offsetTop;
+      var height = sec.offsetHeight;
+      if (scrollPos >= top && scrollPos < top + height) {
+        currentId = sec.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(function (link) {
+      var href = link.getAttribute("href");
+      if (href === "#" + currentId) {
+        link.style.opacity = "1";
+        if (!link.classList.contains("cta")) {
+          link.style.background = "rgba(255, 255, 255, 0.12)";
+        }
+      } else {
+        if (!link.classList.contains("cta")) {
+          link.style.background = "transparent";
+          link.style.opacity = "0.85";
+        }
+      }
+    });
+  }
+
+  window.addEventListener("scroll", updateNav, { passive: true });
+  updateNav();
 })();

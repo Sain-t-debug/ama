@@ -12,9 +12,10 @@
 <body>
 
   <nav class="nav" aria-label="Main">
-    <span class="brand"><span class="logo">{ }</span><span class="brand-name">Saint</span></span>
+    <a href="#hero" class="brand" aria-label="Saint Home"><span class="logo">{ }</span><span class="brand-name">Saint</span></a>
+    <a href="#about">About</a>
+    <a href="#skills" class="hide-sm">Skills</a>
     <a href="#projects" class="hide-sm">Projects</a>
-    <a href="#about">About Me</a>
     <a href="#contact" class="cta">Contact</a>
   </nav>
 
@@ -43,7 +44,411 @@
     <a class="scroll" href="#about" aria-label="Scroll down">⌄</a>
   </header>
 
-  <section class="next" id="about"><p>Your next section goes here.</p></section>
+  <!-- ================= ABOUT SECTION ================= -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">// 01. ABOUT ME</span>
+        <h2 class="section-title">Driven by clean code &amp; <span class="serif">impactful design</span></h2>
+        <p class="section-desc">Bridging modern design aesthetics with scalable MERN backend architecture.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card bio-card">
+          <div class="card-badge">Profile</div>
+          <h3>Adeoye Muhammed Awwal <span class="alias">(Saint)</span></h3>
+          <p class="role-subtitle">Junior Full-Stack Web Developer &bull; Lagos, Nigeria</p>
+          <p class="bio-text">
+            I am a motivated developer specializing in building dynamic, full-stack web applications using
+            MongoDB, Express.js, React, and Node.js. Passionate about problem-solving, intuitive user experiences,
+            and maintainable architecture.
+          </p>
+          <p class="bio-text">
+            Whether architecting RESTful APIs, optimizing database schemas, or polishing micro-interactions on the frontend,
+            I focus on delivering responsive, high-performance web solutions that add genuine value.
+          </p>
+
+          <div class="bio-meta">
+            <div class="meta-item">
+              <span class="meta-label">Specialization</span>
+              <span class="meta-val">Full-Stack MERN</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Status</span>
+              <span class="meta-val highlight-green">Available for Hire</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Approach</span>
+              <span class="meta-val">Clean &amp; Component-Driven</span>
+            </div>
+          </div>
+
+          <div class="bio-actions">
+            <a href="#contact" class="btn btn-main">Let's Work Together</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile</a>
+          </div>
+        </div>
+
+        <div class="about-stats-column">
+          <div class="stat-card">
+            <span class="stat-number">MERN</span>
+            <span class="stat-title">Core Stack Specialization</span>
+            <p class="stat-detail">MongoDB &bull; Express &bull; React &bull; Node.js</p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-title">Responsive &amp; Accessible</span>
+            <p class="stat-detail">Mobile-first layouts, semantic HTML, and fluid UX.</p>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-number">24/7</span>
+            <span class="stat-title">Continuous Growth</span>
+            <p class="stat-detail">Actively exploring modern tooling, cloud deployment, and system architecture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS SECTION ================= -->
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">// 02. TECHNICAL ARSENAL</span>
+        <h2 class="section-title">Tools &amp; technologies <span class="serif">I leverage</span></h2>
+        <p class="section-desc">A curated set of technologies and workflows I use to bring ideas to production.</p>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Frontend -->
+        <div class="skill-category-card">
+          <div class="skill-category-header">
+            <span class="skill-icon">&lt;/&gt;</span>
+            <div>
+              <h3>Frontend Development</h3>
+              <p>Crafting intuitive and interactive user interfaces</p>
+            </div>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">React.js</span>
+            <span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">HTML5 &amp; Semantic Web</span>
+            <span class="tag">Modern CSS3</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Responsive Web Design</span>
+            <span class="tag">State Management (Hooks/Context)</span>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-category-card">
+          <div class="skill-category-header">
+            <span class="skill-icon">&#9881;</span>
+            <div>
+              <h3>Backend &amp; APIs</h3>
+              <p>Designing secure, performant server-side services</p>
+            </div>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">RESTful API Design</span>
+            <span class="tag">JWT Authentication</span>
+            <span class="tag">Middleware Architecture</span>
+            <span class="tag">API Security &amp; Validation</span>
+            <span class="tag">MVC Pattern</span>
+          </div>
+        </div>
+
+        <!-- Database & DevOps -->
+        <div class="skill-category-card">
+          <div class="skill-category-header">
+            <span class="skill-icon">&#128452;</span>
+            <div>
+              <h3>Database &amp; Storage</h3>
+              <p>Schema design, data integrity, and queries</p>
+            </div>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">MongoDB</span>
+            <span class="tag">Mongoose ODM</span>
+            <span class="tag">Aggregation Pipelines</span>
+            <span class="tag">Data Modeling</span>
+            <span class="tag">Indexing &amp; Query Optimization</span>
+          </div>
+        </div>
+
+        <!-- Tooling & Workflow -->
+        <div class="skill-category-card">
+          <div class="skill-category-header">
+            <span class="skill-icon">&#9729;</span>
+            <div>
+              <h3>Workflow &amp; Deployment</h3>
+              <p>Developer tooling and modern development lifecycles</p>
+            </div>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">Postman API Testing</span>
+            <span class="tag">Vite &amp; npm</span>
+            <span class="tag">Vercel &amp; Render</span>
+            <span class="tag">Chrome DevTools</span>
+            <span class="tag">Agile / Scrum Mindset</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS SECTION ================= -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">// 03. FEATURED WORK</span>
+        <h2 class="section-title">Selected projects &amp; <span class="serif">experiments</span></h2>
+        <p class="section-desc">Production-grade web apps built with precision, speed, and real-world utility.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-1">
+              <div class="preview-badge">Featured Full-Stack</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">devflow-app.live</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="mock-line line-header"></div>
+                  <div class="mock-line line-sub"></div>
+                  <div class="mock-cards-row">
+                    <div class="mock-mini-card"></div>
+                    <div class="mock-mini-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">MongoDB</span>
+              <span class="tag-sm">Express</span>
+              <span class="tag-sm">React</span>
+              <span class="tag-sm">Node.js</span>
+            </div>
+            <h3 class="project-title">DevFlow &mdash; Developer Q&amp;A &amp; Knowledge Base</h3>
+            <p class="project-description">
+              A comprehensive community platform for developers featuring markdown-supported code discussions,
+              voting system, tag filtering, reputation metrics, and JWT user authentication.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="#contact" class="link-btn link-demo">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-2">
+              <div class="preview-badge">E-Commerce</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">pulse-commerce.store</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="mock-line line-header"></div>
+                  <div class="mock-grid-3">
+                    <div class="mock-item-card"></div>
+                    <div class="mock-item-card"></div>
+                    <div class="mock-item-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">React</span>
+              <span class="tag-sm">Node.js</span>
+              <span class="tag-sm">REST API</span>
+              <span class="tag-sm">Stripe</span>
+            </div>
+            <h3 class="project-title">PulseStore &mdash; Modern Full-Stack Storefront</h3>
+            <p class="project-description">
+              High-performance digital marketplace with persistent shopping cart, category filtering,
+              secure checkout session handling, and an administrative dashboard for inventory tracking.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="#contact" class="link-btn link-demo">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-3">
+              <div class="preview-badge">Productivity SaaS</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">taskpilot-workspace.io</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="mock-kanban">
+                    <div class="mock-column"></div>
+                    <div class="mock-column"></div>
+                    <div class="mock-column"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">MERN Stack</span>
+              <span class="tag-sm">WebSockets</span>
+              <span class="tag-sm">Tailwind CSS</span>
+            </div>
+            <h3 class="project-title">TaskPilot &mdash; Real-Time Kanban Workflow</h3>
+            <p class="project-description">
+              Interactive agile board for remote teams with drag-and-drop task arrangement, real-time board
+              synchronization, activity audit logs, and priority badge categorization.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="#contact" class="link-btn link-demo">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section class="section section-dark" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">// 04. GET IN TOUCH</span>
+        <h2 class="section-title">Let’s build something <span class="serif">remarkable</span></h2>
+        <p class="section-desc">Whether you have an opening, an interesting project, or just want to chat tech, my inbox is open.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-details-card">
+          <h3>Contact Details</h3>
+          <p class="contact-intro">Feel free to reach out directly through any of the channels below.</p>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <span class="contact-icon">&#9993;</span>
+              <div>
+                <span class="info-label">Direct Email</span>
+                <a href="mailto:saint.muhammedawwal@gmail.com" class="info-link">saint.muhammedawwal@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-icon">&#128205;</span>
+              <div>
+                <span class="info-label">Location</span>
+                <span class="info-text">Lagos, Nigeria (Available for Remote Worldwide)</span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-icon">&#9201;</span>
+              <div>
+                <span class="info-label">Availability</span>
+                <span class="info-text highlight-green">Immediate &bull; Full-time / Contracts</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links-block">
+            <span class="info-label">Connect Online</span>
+            <div class="social-pills">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-pill">GitHub</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">LinkedIn</a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-pill">Twitter / X</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" required placeholder="e.g. Alex Morgan" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required placeholder="alex@example.com" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="Project Inquiry / Job Opportunity">
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project, team, or opportunity..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-main btn-submit" id="submit-btn">
+              <span>Send Message</span>
+            </button>
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand"><span class="logo">{ }</span><span class="brand-name">Saint</span></span>
+        <p class="footer-tagline">Junior Web Developer &bull; Adeoye Muhammed Awwal</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero">Back to Top &uarr;</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="current-year"></span> Adeoye Muhammed Awwal (Saint). Built with precision &amp; vanilla standards.</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

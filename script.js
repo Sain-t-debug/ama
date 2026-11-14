@@ -98,10 +98,11 @@
 
 // ---------- current year in footer ----------
 (function () {
-  var yearEl = document.getElementById("current-year");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
+  var year = new Date().getFullYear();
+  var yearEls = document.querySelectorAll("#current-year, .current-year-val");
+  yearEls.forEach(function (el) {
+    el.textContent = year;
+  });
 })();
 
 // ---------- interactive contact form ----------

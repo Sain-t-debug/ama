@@ -452,8 +452,18 @@ h1 .serif { display: block; font-size: 1.08em; }
   min-height: 320px;
   position: relative;
   display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  overflow: hidden;
+}
+
+.project-preview {
+  width: 100%;
+  min-height: 100%;
+  display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
   padding: 36px 24px;
 }
 
@@ -473,25 +483,28 @@ h1 .serif { display: block; font-size: 1.08em; }
   position: absolute;
   top: 18px;
   left: 20px;
+  z-index: 2;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.72rem;
   padding: 4px 10px;
   border-radius: 99px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #aaa;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ddd;
   backdrop-filter: blur(8px);
 }
 
 .mockup-window {
   width: 100%;
-  max-width: 380px;
-  background: rgba(18, 18, 18, 0.9);
+  max-width: 440px;
+  background: rgba(18, 18, 18, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 1;
 }
 
 .mockup-bar {
@@ -517,6 +530,26 @@ h1 .serif { display: block; font-size: 1.08em; }
   font-size: 0.66rem;
   color: #777;
   margin-left: 8px;
+}
+
+.mockup-screen {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #0a0a0a;
+  display: block;
+}
+
+.mockup-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .mockup-img {
+  transform: scale(1.035);
 }
 
 .mockup-content {
@@ -946,7 +979,8 @@ h1 .serif { display: block; font-size: 1.08em; }
   }
   .stat-card { padding: 22px 18px; border-radius: 16px; }
   .project-card { border-radius: 18px; }
-  .project-image-wrapper { min-height: 240px; padding: 24px 16px; }
+  .project-image-wrapper { min-height: 220px; padding: 0; }
+  .project-preview { min-height: 220px; padding: 24px 16px; }
   .mockup-window { max-width: 100%; }
   .footer-content { flex-direction: column; align-items: flex-start; gap: 16px; }
 }

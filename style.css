@@ -936,7 +936,7 @@ h1 .serif { display: block; font-size: 1.08em; }
 }
 
 /* ---------- tablet ---------- */
-@media (max-width: 1023px) {
+@media (max-width: 1024px) {
   .hero-content { padding-top: 110px; }
   .about-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
@@ -945,7 +945,7 @@ h1 .serif { display: block; font-size: 1.08em; }
 }
 
 /* ---------- mobile ---------- */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   /* switch to reduced sentences on mobile */
   .text-desktop {
     display: none !important;
@@ -960,11 +960,18 @@ h1 .serif { display: block; font-size: 1.08em; }
 
   .brand-name, .hide-sm { display: none; }
   .brand { padding-right: 6px; }
+  .nav { gap: 2px; padding: 5px 8px; font-size: 0.78rem; }
+  .nav a { padding: 7px 10px; }
+
   .hero-content { padding: 96px 16px 90px; }
   .eyebrow { margin-bottom: 18px; }
   .sub { margin-top: 18px; }
   .actions { margin-top: 24px; }
-  .btn { flex: 1 1 140px; max-width: 220px; }
+  .actions .btn { flex: 1 1 140px; max-width: 220px; }
+  .bio-actions { flex-direction: column; width: 100%; gap: 10px; }
+  .bio-actions .btn { width: 100%; max-width: 100%; text-align: center; }
+  .btn-submit { width: 100% !important; max-width: 100% !important; }
+
   .handle { top: 82%; width: 52px; height: 52px; }   /* bigger target for thumbs */
 
   .section { padding: 76px 0; }
@@ -977,6 +984,7 @@ h1 .serif { display: block; font-size: 1.08em; }
     padding: 26px 20px;
     border-radius: 16px;
   }
+  .bio-meta { grid-template-columns: 1fr; gap: 12px; }
   .stat-card { padding: 22px 18px; border-radius: 16px; }
   .project-card { border-radius: 18px; }
   .project-image-wrapper { min-height: 220px; padding: 0; }
@@ -987,8 +995,9 @@ h1 .serif { display: block; font-size: 1.08em; }
 
 /* ---------- small phones ---------- */
 @media (max-width: 360px) {
-  .nav { font-size: 0.74rem; }
-  .nav a { padding: 8px 9px; }
+  .nav { font-size: 0.72rem; }
+  .nav a { padding: 6px 8px; }
+  .actions .btn { max-width: 100%; flex: 1 1 100%; }
 }
 
 /* ---------- landscape phones ---------- */

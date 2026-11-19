@@ -140,8 +140,29 @@
     feedback.className = "form-feedback";
     feedback.textContent = "";
 
-    // Simulate sending with realistic feedback
-    setTimeout(function () {
+    // Send to email endpoint
+    fetch("https://formsubmit.co/ajax/muhammedawwal069@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name: name.trim(),
+        email: email.trim(),
+        _subject: "Portfolio Message: " + subject.trim(),
+        message: message.trim(),
+        _template: "table",
+        _captcha: "false"
+      })
+    })
+    .then(function (response) {
+      if (!response.ok) {
+        throw new Error("HTTP error " + response.status);
+      }
+      return response.json();
+    })
+    .then(function () {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
       feedback.className = "form-feedback success";
@@ -151,7 +172,13 @@
       setTimeout(function () {
         feedback.textContent = "";
       }, 7000);
-    }, 1100);
+    })
+    .catch(function (error) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+      feedback.className = "form-feedback error";
+      feedback.textContent = "Unable to send message right now. Please try again or email me directly at muhammedawwal069@gmail.com.";
+    });
   });
 })();
 

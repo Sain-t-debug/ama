@@ -427,10 +427,45 @@ h1 .serif { display: block; font-size: 1.08em; }
 }
 
 /* ---------- projects section ---------- */
+.project-filter-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.filter-tab {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #8c8c8c;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.filter-tab.active {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 500;
+  border-color: #ffffff;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.15);
+}
+
 .projects-grid {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 48px;
 }
 
 .project-card {
@@ -440,12 +475,29 @@ h1 .serif { display: block; font-size: 1.08em; }
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
   overflow: hidden;
-  transition: border-color 0.25s, transform 0.25s;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.project-card.is-filtered-out {
+  display: none !important;
 }
 
 .project-card:hover {
   border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 900px) {
+  .project-card:nth-child(even) {
+    grid-template-columns: 1fr 1.15fr;
+  }
+  .project-card:nth-child(even) .project-image-wrapper {
+    order: 2;
+  }
+  .project-card:nth-child(even) .project-info {
+    order: 1;
+  }
 }
 
 .project-image-wrapper {
@@ -594,18 +646,140 @@ h1 .serif { display: block; font-size: 1.08em; }
   border-radius: 6px;
 }
 
-.mock-kanban {
-  display: flex;
-  gap: 8px;
-  margin-top: 4px;
+/* Realistic Kanban Board Mockup */
+.mock-kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 16px;
+  background: #0d0f14;
 }
 
-.mock-column {
-  flex: 1;
-  height: 60px;
-  background: rgba(255, 255, 255, 0.035);
+.kanban-col {
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kanban-col-header {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.k-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.k-dot.red { background: #ff5f56; }
+.k-dot.yellow { background: #ffbd2e; }
+.k-dot.green { background: #27c93f; }
+
+.k-count {
+  margin-left: auto;
+  font-size: 0.62rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 99px;
+  color: #aaa;
+}
+
+.kanban-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kanban-card p {
+  font-size: 0.68rem;
+  color: #ccc;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.active-card {
+  border-color: rgba(47, 211, 90, 0.3);
+  background: rgba(47, 211, 90, 0.04);
+}
+
+.done-card {
+  opacity: 0.75;
+}
+
+.k-tag {
+  align-self: flex-start;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.k-tag-orange { background: rgba(255, 140, 0, 0.2); color: #ff9d42; }
+.k-tag-blue { background: rgba(56, 140, 255, 0.2); color: #6db2ff; }
+.k-tag-green { background: rgba(39, 201, 63, 0.2); color: #47e26f; }
+.k-tag-purple { background: rgba(186, 85, 211, 0.2); color: #d896ff; }
+
+.k-pulse-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  color: #47e26f;
+  margin-top: 2px;
+}
+
+.k-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #27c93f;
+  box-shadow: 0 0 6px #27c93f;
+}
+
+/* Project Highlights Checklist */
+.project-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-highlights li {
+  font-size: 0.86rem;
+  color: #b5b5b5;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.project-highlights strong {
+  color: #e6e6e6;
+  font-weight: 500;
+}
+
+.highlight-bullet {
+  color: #2fd35a;
+  font-size: 0.75rem;
+  flex-shrink: 0;
 }
 
 .project-info {
@@ -859,9 +1033,61 @@ h1 .serif { display: block; font-size: 1.08em; }
   font-size: 0.88rem;
   text-align: center;
   transition: opacity 0.3s;
+  line-height: 1.5;
 }
 .form-feedback.success { color: #2fd35a; }
-.form-feedback.error { color: #ff5f56; }
+.form-feedback.error {
+  color: #ff6b62;
+  background: rgba(255, 95, 86, 0.08);
+  border: 1px solid rgba(255, 95, 86, 0.2);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+.form-feedback strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #ff918b;
+}
+
+.direct-mail-btn {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.direct-mail-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.direct-email-note {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #7d7d7d;
+  margin: 6px 0 0;
+}
+
+.direct-link {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  margin-left: 4px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.direct-link:hover {
+  color: #fff;
+  border-color: #fff;
+}
 
 /* ---------- footer ---------- */
 .footer {

@@ -162,22 +162,88 @@
       }
       return response.json();
     })
-    .then(function () {
+    .then(function (data) {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
-      feedback.className = "form-feedback success";
-      feedback.textContent = "Thank you! Your message has been sent successfully. I'll get back to you shortly.";
-      form.reset();
 
-      setTimeout(function () {
-        feedback.textContent = "";
-      }, 7000);
+      // Check if FormSubmit successfully received and routed the submission
+      if (data && (data.success === "true" || data.success === true)) {
+        feedback.className = "form-feedback success";
+        feedback.textContent = "Thank you! Your message has been sent successfully. I'll get back to you shortly.";
+        form.reset();
+
+        setTimeout(function () {
+          feedback.textContent = "";
+        }, 7000);
+      } else {
+        feedback.className = "form-feedback error";
+        var msg = (data && data.message) ? data.message : "Unable to deliver message.";
+        var mailtoFallback = "mailto:muhammedawwal069@gmail.com?subject=" + 
+          encodeURIComponent(subject.trim()) + 
+          "&body=" + encodeURIComponent("Name: " + name.trim() + "\nEmail: " + email.trim() + "\n\n" + message.trim());
+
+        if (msg.toLowerCase().indexOf("activation") !== -1 || msg.toLowerCase().indexOf("activate") !== -1) {
+          feedback.innerHTML = "<strong>Action required:</strong> FormSubmit has sent a one-time activation link to <em>muhammedawwal069@gmail.com</em>. Please check your inbox or spam folder and click <strong>'Activate Form'</strong> once to start receiving messages directly!<br><a href='" + mailtoFallback + "' class='direct-mail-btn'>Click here to send directly via email instead</a>";
+        } else if (msg.toLowerCase().indexOf("web server") !== -1 || window.location.protocol === "file:") {
+          feedback.innerHTML = "Cannot send via AJAX when opening page directly from file storage. <a href='" + mailtoFallback + "' class='direct-mail-btn'>Click here to send directly via Email</a>";
+        } else {
+          feedback.innerHTML = msg + " <a href='" + mailtoFallback + "' class='direct-mail-btn'>Send via Email App</a>";
+        }
+      }
     })
-    .catch(function (error) {
+    .catch(function () {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
+      var mailtoFallback = "mailto:muhammedawwal069@gmail.com?subject=" + 
+        encodeURIComponent(subject.trim()) + 
+        "&body=" + encodeURIComponent("Name: " + name.trim() + "\nEmail: " + email.trim() + "\n\n" + message.trim());
+
       feedback.className = "form-feedback error";
-      feedback.textContent = "Unable to send message right now. Please try again or email me directly at muhammedawwal069@gmail.com.";
+      feedback.innerHTML = "Unable to reach email service. <a href='" + mailtoFallback + "' class='direct-mail-btn'>Click here to send directly via Email App</a>";
+    });
+  });
+})();
+
+// ---------- project category filter ----------
+(function () {
+  var filterTabs = document.querySelectorAll(".filter-tab");
+  var projectCards = document.querySelectorAll(".project-card");
+  if (!filterTabs.length || !projectCards.length) return;
+
+  filterTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      filterTabs.forEach(function (t) {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+
+      var filter = tab.getAttribute("data-filter");
+      projectCards.forEach(function (card) {
+        var category = card.getAttribute("data-category") || "";
+        if (filter === "all" || category.indexOf(filter) !== -1) {
+          card.classList.remove("is-filtered-out");
+        } else {
+          card.classList.add("is-filtered-out");
+        }
+      });
+    });
+  });
+})();
+
+// ---------- pre-fill subject on request demo click ----------
+(function () {
+  var demoBtns = document.querySelectorAll(".link-demo[data-project]");
+  var subjectInput = document.getElementById("subject");
+  if (!demoBtns.length || !subjectInput) return;
+
+  demoBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var project = btn.getAttribute("data-project");
+      if (project) {
+        subjectInput.value = "Demo Request: " + project;
+      }
     });
   });
 })();

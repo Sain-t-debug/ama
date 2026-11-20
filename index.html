@@ -232,16 +232,24 @@
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">// 03. FEATURED WORK</span>
-        <h2 class="section-title">Selected projects &amp; <span class="serif">experiments</span></h2>
+        <h2 class="section-title">Selected projects &amp; <span class="serif">engineering builds</span></h2>
         <p class="section-desc">
           <span class="text-desktop">Production-grade web apps built with precision, speed, and real-world utility.</span>
           <span class="text-mobile">Production-ready apps built with speed and precision.</span>
         </p>
       </div>
 
+      <!-- Project Filter Tabs -->
+      <div class="project-filter-tabs" role="tablist" aria-label="Filter projects">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Projects (3)</button>
+        <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack MERN</button>
+        <button class="filter-tab" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+        <button class="filter-tab" data-filter="saas" role="tab" aria-selected="false">Real-Time SaaS</button>
+      </div>
+
       <div class="projects-grid">
         <!-- Project 1 -->
-        <article class="project-card">
+        <article class="project-card" data-category="fullstack">
           <div class="project-image-wrapper">
             <div class="project-preview preview-gradient-1">
               <div class="preview-badge">Featured Full-Stack</div>
@@ -264,17 +272,23 @@
               <span class="tag-sm">Express</span>
               <span class="tag-sm">React</span>
               <span class="tag-sm">Node.js</span>
+              <span class="tag-sm">Leaflet GPS</span>
             </div>
             <h3 class="project-title">RideLine &mdash; Intercity Transit &amp; Live Freight Tracking</h3>
             <p class="project-description">
               <span class="text-desktop">A full-stack logistics and travel platform featuring passenger and cargo reservations, driver dispatch workflows, interactive OpenStreetMap live GPS trip tracking, and role-based access control with secure HTTP-only JWT authentication.</span>
               <span class="text-mobile">Full-stack transit &amp; logistics platform with passenger bookings, driver console, and live GPS map tracking.</span>
             </p>
+            <ul class="project-highlights">
+              <li><span class="highlight-bullet">✦</span> <strong>Live Telemetry:</strong> Interactive OpenStreetMap with real-time driver coordinates</li>
+              <li><span class="highlight-bullet">✦</span> <strong>Auth &amp; Security:</strong> HttpOnly JWT sessions with role-based permissions</li>
+              <li><span class="highlight-bullet">✦</span> <strong>Logistics Flow:</strong> Dual-channel bookings for passengers and bulk cargo</li>
+            </ul>
             <div class="project-links">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span>View Source</span> &rarr;
               </a>
-              <a href="#contact" class="link-btn link-demo">
+              <a href="#contact" class="link-btn link-demo" data-project="RideLine Transit &amp; Freight">
                 <span>Request Demo</span> &#8599;
               </a>
             </div>
@@ -282,7 +296,7 @@
         </article>
 
         <!-- Project 2 -->
-        <article class="project-card">
+        <article class="project-card" data-category="ecommerce fullstack">
           <div class="project-image-wrapper">
             <div class="project-preview preview-gradient-2">
               <div class="preview-badge">E-Commerce</div>
@@ -305,17 +319,23 @@
               <span class="tag-sm">Express</span>
               <span class="tag-sm">React</span>
               <span class="tag-sm">Node.js</span>
+              <span class="tag-sm">Admin Portal</span>
             </div>
             <h3 class="project-title">Adorne By Heeba &mdash; Luxury Jewelry Storefront &amp; Seller Portal</h3>
             <p class="project-description">
               <span class="text-desktop">An artisanal jewelry e-commerce platform featuring curated catalog filtering, persistent cart and wishlist state, atomic inventory decrements, offline bank transfer payment verification, and a secure seller administrative dashboard.</span>
               <span class="text-mobile">Bespoke jewelry storefront with catalog filters, cart/wishlist sync, bank transfer verification, and seller portal.</span>
             </p>
+            <ul class="project-highlights">
+              <li><span class="highlight-bullet">✦</span> <strong>Atomic Stock Control:</strong> Race-condition protected inventory decrements</li>
+              <li><span class="highlight-bullet">✦</span> <strong>Curated Storefront:</strong> Real-time price, material &amp; gemstone facet filtering</li>
+              <li><span class="highlight-bullet">✦</span> <strong>Seller Console:</strong> Administrative order routing &amp; offline proof verification</li>
+            </ul>
             <div class="project-links">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span>View Source</span> &rarr;
               </a>
-              <a href="#contact" class="link-btn link-demo">
+              <a href="#contact" class="link-btn link-demo" data-project="Adorne By Heeba Storefront">
                 <span>Request Demo</span> &#8599;
               </a>
             </div>
@@ -323,7 +343,7 @@
         </article>
 
         <!-- Project 3 -->
-        <article class="project-card">
+        <article class="project-card" data-category="saas fullstack">
           <div class="project-image-wrapper">
             <div class="project-preview preview-gradient-3">
               <div class="preview-badge">Productivity SaaS</div>
@@ -334,11 +354,32 @@
                   <span class="mock-dot green"></span>
                   <span class="mock-title">taskpilot-workspace.io</span>
                 </div>
-                <div class="mockup-content">
-                  <div class="mock-kanban">
-                    <div class="mock-column"></div>
-                    <div class="mock-column"></div>
-                    <div class="mock-column"></div>
+                <div class="mockup-content mock-kanban-board">
+                  <div class="kanban-col">
+                    <div class="kanban-col-header"><span class="k-dot red"></span>To Do <span class="k-count">2</span></div>
+                    <div class="kanban-card">
+                      <span class="k-tag k-tag-orange">API</span>
+                      <p>Rate Limiter Middleware</p>
+                    </div>
+                    <div class="kanban-card">
+                      <span class="k-tag k-tag-blue">UI</span>
+                      <p>Drag Handles</p>
+                    </div>
+                  </div>
+                  <div class="kanban-col">
+                    <div class="kanban-col-header"><span class="k-dot yellow"></span>In Progress <span class="k-count">1</span></div>
+                    <div class="kanban-card active-card">
+                      <span class="k-tag k-tag-green">Socket.io</span>
+                      <p>Live Board Sync</p>
+                      <div class="k-pulse-indicator"><span class="k-live-dot"></span> Syncing</div>
+                    </div>
+                  </div>
+                  <div class="kanban-col">
+                    <div class="kanban-col-header"><span class="k-dot green"></span>Done <span class="k-count">3</span></div>
+                    <div class="kanban-card done-card">
+                      <span class="k-tag k-tag-purple">DB</span>
+                      <p>Audit Collections</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -349,17 +390,23 @@
               <span class="tag-sm">MERN Stack</span>
               <span class="tag-sm">WebSockets</span>
               <span class="tag-sm">Tailwind CSS</span>
+              <span class="tag-sm">Drag &amp; Drop</span>
             </div>
             <h3 class="project-title">TaskPilot &mdash; Real-Time Kanban Workflow</h3>
             <p class="project-description">
               <span class="text-desktop">Interactive agile board for remote teams with drag-and-drop task arrangement, real-time board synchronization, activity audit logs, and priority badge categorization.</span>
               <span class="text-mobile">Agile Kanban board for teams with drag-and-drop tasks and real-time board sync.</span>
             </p>
+            <ul class="project-highlights">
+              <li><span class="highlight-bullet">✦</span> <strong>Bi-Directional Sockets:</strong> Sub-second state broadcast across team boards</li>
+              <li><span class="highlight-bullet">✦</span> <strong>Agile Architecture:</strong> Draggable column workflows with optimistic updates</li>
+              <li><span class="highlight-bullet">✦</span> <strong>Audit Trails:</strong> Event timeline recording user modifications &amp; priorities</li>
+            </ul>
             <div class="project-links">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
                 <span>View Source</span> &rarr;
               </a>
-              <a href="#contact" class="link-btn link-demo">
+              <a href="#contact" class="link-btn link-demo" data-project="TaskPilot Kanban Board">
                 <span>Request Demo</span> &#8599;
               </a>
             </div>
@@ -429,7 +476,10 @@
         </div>
 
         <div class="contact-form-card">
-          <form id="contact-form" class="contact-form" novalidate>
+          <form id="contact-form" class="contact-form" action="https://formsubmit.co/muhammedawwal069@gmail.com" method="POST" novalidate>
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            
             <div class="form-group">
               <label for="name">Your Name</label>
               <input type="text" id="name" name="name" required placeholder="e.g. Alex Morgan" autocomplete="name">
@@ -454,6 +504,10 @@
               <span>Send Message</span>
             </button>
             <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <p class="direct-email-note">
+              Prefer your mail app? <a href="mailto:muhammedawwal069@gmail.com" class="direct-link">Email me directly &rarr;</a>
+            </p>
           </form>
         </div>
       </div>

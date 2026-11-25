@@ -330,14 +330,6 @@
       });
     });
   }
-
-  // Secret shortcut for Saint: Ctrl + Shift + A to open admin portal
-  window.addEventListener("keydown", function (e) {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
-      e.preventDefault();
-      window.location.href = "admin.html";
-    }
-  });
 })();
 
 // ---------- active nav link highlight on scroll ----------

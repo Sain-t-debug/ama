@@ -16,10 +16,6 @@
   var resetFiltersBtn = document.getElementById("archive-reset-filters");
   var emptyState = document.getElementById("archive-empty-state");
   var emptyResetBtn = document.getElementById("archive-empty-reset");
-  var pagination = document.getElementById("archive-pagination");
-  var prevBtn = document.getElementById("archive-prev-btn");
-  var nextBtn = document.getElementById("archive-next-btn");
-  var pagesContainer = document.getElementById("archive-pages-container");
 
   // Current year in footer
   var yearEl = document.getElementById("current-year");
@@ -57,11 +53,8 @@
   });
 
   // State
-  var pageSize = 3; // 3 projects per page for desktop/tablet
-  var currentPage = 1;
   var currentCategory = "all";
   var currentQuery = "";
-  var totalPages = 1;
 
   // Read URL query parameters if present (e.g. ?q=react or ?filter=fullstack)
   try {
@@ -83,66 +76,41 @@
     // Ignore URLSearchParams error in older environments
   }
 
-  function scrollToArchiveTop() {
-    var section = document.getElementById("archive-section");
-    if (!section) return;
-    var rect = section.getBoundingClientRect();
-    if (rect.top < -40) {
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
   function render() {
-    // 1. Filter matching items
-    var matched = cardsData.filter(function (item) {
+    // Filter matching items
+    var totalMatched = 0;
+
+    cardsData.forEach(function (item) {
       var matchCategory = currentCategory === "all" || item.category.indexOf(currentCategory) !== -1;
       var matchQuery = !currentQuery || item.text.indexOf(currentQuery) !== -1;
-      return matchCategory && matchQuery;
-    });
+      var isMatch = matchCategory && matchQuery;
 
-    var totalMatched = matched.length;
-    totalPages = Math.max(1, Math.ceil(totalMatched / pageSize));
-
-    if (currentPage > totalPages) currentPage = totalPages;
-    if (currentPage < 1) currentPage = 1;
-
-    var startIndex = (currentPage - 1) * pageSize;
-    var endIndex = Math.min(startIndex + pageSize, totalMatched);
-    var visibleCards = matched.slice(startIndex, endIndex);
-
-    // 2. Set card visibility
-    cardsData.forEach(function (item) {
-      var isVisible = visibleCards.indexOf(item) !== -1;
-      var isMatch = matched.indexOf(item) !== -1;
-
-      if (isVisible) {
+      if (isMatch) {
+        totalMatched++;
         item.el.classList.remove("is-filtered-out", "is-paginated-out");
-      } else if (isMatch) {
-        item.el.classList.remove("is-filtered-out");
-        item.el.classList.add("is-paginated-out");
+        item.el.style.display = "";
       } else {
-        item.el.classList.add("is-filtered-out", "is-paginated-out");
+        item.el.classList.add("is-filtered-out");
+        item.el.style.display = "none";
       }
     });
 
-    // 3. Empty state & Status bar
+    // Empty state & Status bar
     if (totalMatched === 0) {
       if (grid) grid.style.display = "none";
       if (emptyState) emptyState.style.display = "block";
-      if (pagination) pagination.style.display = "none";
       if (countText) countText.textContent = "0 projects found";
       if (resetFiltersBtn) resetFiltersBtn.style.display = "inline";
     } else {
       if (grid) grid.style.display = "flex";
       if (emptyState) emptyState.style.display = "none";
-      if (pagination) pagination.style.display = "flex";
 
       if (countText) {
-        var rangeText = "Showing " + (startIndex + 1) + "–" + endIndex + " of " + totalMatched + " project" + (totalMatched > 1 ? "s" : "");
-        if (totalMatched < cardsData.length) {
-          rangeText += " (filtered from " + cardsData.length + " total)";
+        if (totalMatched === cardsData.length) {
+          countText.textContent = "Showing all " + totalMatched + " projects";
+        } else {
+          countText.textContent = "Showing " + totalMatched + " of " + cardsData.length + " projects";
         }
-        countText.textContent = rangeText;
       }
 
       if (resetFiltersBtn) {
@@ -150,41 +118,9 @@
       }
     }
 
-    // 4. Clear button toggle
+    // Clear button toggle
     if (clearBtn) {
       clearBtn.style.display = currentQuery.length > 0 ? "flex" : "none";
-    }
-
-    // 5. Update pagination controls
-    if (prevBtn) {
-      prevBtn.disabled = currentPage <= 1;
-    }
-    if (nextBtn) {
-      nextBtn.disabled = currentPage >= totalPages;
-    }
-
-    if (pagesContainer) {
-      pagesContainer.innerHTML = "";
-      for (var p = 1; p <= totalPages; p++) {
-        (function (pageNum) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "page-num-btn" + (pageNum === currentPage ? " active" : "");
-          btn.textContent = pageNum;
-          btn.setAttribute("aria-label", "Page " + pageNum);
-          if (pageNum === currentPage) {
-            btn.setAttribute("aria-current", "page");
-          }
-          btn.addEventListener("click", function () {
-            if (currentPage !== pageNum) {
-              currentPage = pageNum;
-              render();
-              scrollToArchiveTop();
-            }
-          });
-          pagesContainer.appendChild(btn);
-        })(p);
-      }
     }
   }
 
@@ -192,7 +128,6 @@
   if (searchInput) {
     searchInput.addEventListener("input", function () {
       currentQuery = searchInput.value.trim().toLowerCase();
-      currentPage = 1;
       render();
     });
   }
@@ -205,7 +140,6 @@
         searchInput.focus();
       }
       currentQuery = "";
-      currentPage = 1;
       render();
     });
   }
@@ -222,7 +156,6 @@
         tab.setAttribute("aria-selected", "true");
 
         currentCategory = tab.getAttribute("data-filter") || "all";
-        currentPage = 1;
         render();
       });
     });
@@ -238,7 +171,6 @@
       t.classList.toggle("active", isAll);
       t.setAttribute("aria-selected", isAll ? "true" : "false");
     });
-    currentPage = 1;
     render();
   }
 
@@ -254,32 +186,10 @@
         if (searchInput) {
           searchInput.value = keyword;
           currentQuery = keyword.toLowerCase();
-          currentPage = 1;
           render();
           searchInput.focus();
         }
       });
-    });
-  }
-
-  // Prev / Next button clicks
-  if (prevBtn) {
-    prevBtn.addEventListener("click", function () {
-      if (currentPage > 1) {
-        currentPage--;
-        render();
-        scrollToArchiveTop();
-      }
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener("click", function () {
-      if (currentPage < totalPages) {
-        currentPage++;
-        render();
-        scrollToArchiveTop();
-      }
     });
   }
 
@@ -298,6 +208,6 @@
     });
   }
 
-  // Initial render
+  // Initial render (shows all projects)
   render();
 })();

@@ -16,7 +16,6 @@
     <a href="#about">About</a>
     <a href="#skills" class="hide-sm">Skills</a>
     <a href="#projects" class="hide-sm">Projects</a>
-    <a href="projects.html" class="hide-sm" title="View dedicated projects showcase page">All Projects</a>
     <a href="#contact" class="cta">Contact</a>
   </nav>
 
@@ -240,34 +239,6 @@
         </p>
       </div>
 
-      <!-- Project Controls: Search & Category Filter Toolbar -->
-      <div class="projects-toolbar">
-        <div class="project-search-wrapper">
-          <span class="search-icon" aria-hidden="true">&#128269;</span>
-          <input type="text" id="project-search-input" class="project-search-input" placeholder="Search by name, technology (React, Node, MongoDB)..." aria-label="Search projects">
-          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search" title="Clear search" style="display: none;">&times;</button>
-        </div>
-        <div class="projects-toolbar-actions">
-          <a href="projects.html" class="all-projects-link" title="Open full projects archive page">
-            <span>Explore All Projects Archive</span> &rarr;
-          </a>
-        </div>
-      </div>
-
-      <!-- Project Filter Tabs -->
-      <div class="project-filter-tabs" role="tablist" aria-label="Filter projects">
-        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Projects (<span class="projects-total-count">3</span>)</button>
-        <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack MERN</button>
-        <button class="filter-tab" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
-        <button class="filter-tab" data-filter="saas" role="tab" aria-selected="false">Real-Time SaaS</button>
-      </div>
-
-      <!-- Status Bar for Result Count & Reset Filters -->
-      <div class="projects-status-bar" id="projects-status-bar" aria-live="polite">
-        <span class="status-count-text" id="status-count-text">Showing 1–2 of 3 projects</span>
-        <button type="button" class="btn-reset-filters" id="btn-reset-filters" style="display: none;">Reset Filters</button>
-      </div>
-
       <div class="projects-grid">
         <!-- Project 1 -->
         <article class="project-card" data-category="fullstack">
@@ -350,88 +321,13 @@
             </div>
           </div>
         </article>
-
-        <!-- Project 3 -->
-        <article class="project-card" data-category="saas fullstack">
-          <div class="project-image-wrapper">
-            <div class="project-preview preview-gradient-3">
-              <div class="preview-badge">Productivity SaaS</div>
-              <div class="mockup-window">
-                <div class="mockup-bar">
-                  <span class="mock-dot red"></span>
-                  <span class="mock-dot yellow"></span>
-                  <span class="mock-dot green"></span>
-                  <span class="mock-title">taskpilot-workspace.io</span>
-                </div>
-                <div class="mockup-content mock-kanban-board">
-                  <div class="kanban-col">
-                    <div class="kanban-col-header"><span class="k-dot red"></span>To Do <span class="k-count">2</span></div>
-                    <div class="kanban-card">
-                      <span class="k-tag">API</span>
-                      <p>Rate Limiter Middleware</p>
-                    </div>
-                    <div class="kanban-card">
-                      <span class="k-tag">UI</span>
-                      <p>Drag Handles</p>
-                    </div>
-                  </div>
-                  <div class="kanban-col">
-                    <div class="kanban-col-header"><span class="k-dot yellow"></span>In Progress <span class="k-count">1</span></div>
-                    <div class="kanban-card active-card">
-                      <span class="k-tag">Socket.io</span>
-                      <p>Live Board Sync</p>
-                      <div class="k-pulse-indicator"><span class="k-live-dot"></span> Syncing</div>
-                    </div>
-                  </div>
-                  <div class="kanban-col">
-                    <div class="kanban-col-header"><span class="k-dot green"></span>Done <span class="k-count">3</span></div>
-                    <div class="kanban-card done-card">
-                      <span class="k-tag">DB</span>
-                      <p>Audit Collections</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span class="tag-sm">MERN Stack</span>
-              <span class="tag-sm">WebSockets</span>
-              <span class="tag-sm">Tailwind CSS</span>
-            </div>
-            <h3 class="project-title">TaskPilot &mdash; Real-Time Kanban Workflow</h3>
-            <p class="project-description">
-              <span class="text-desktop">Interactive agile board for remote teams with drag-and-drop task arrangement, real-time board synchronization, activity audit logs, and priority badge categorization.</span>
-              <span class="text-mobile">Agile Kanban board for teams with drag-and-drop tasks and real-time board sync.</span>
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
-                <span>View Source</span> &rarr;
-              </a>
-              <a href="#contact" class="link-btn link-demo" data-project="TaskPilot Kanban Board">
-                <span>Request Demo</span> &#8599;
-              </a>
-            </div>
-          </div>
-        </article>
       </div>
 
-      <!-- Empty state when search or filter returns 0 results -->
-      <div class="projects-empty-state" id="projects-empty-state" style="display: none;">
-        <div class="empty-state-icon">&#128269;</div>
-        <h3>No matching projects found</h3>
-        <p>No projects match your current search query or filter. Try keywords like <button type="button" class="empty-tag-suggestion" data-suggest="React">React</button>, <button type="button" class="empty-tag-suggestion" data-suggest="MongoDB">MongoDB</button>, <button type="button" class="empty-tag-suggestion" data-suggest="Express">Express</button>, or reset your filters.</p>
-        <button type="button" class="btn btn-outline" id="empty-reset-btn">Reset Search &amp; Filters</button>
-      </div>
-
-      <!-- Projects Pagination Controls -->
-      <div class="projects-pagination" id="projects-pagination" aria-label="Projects pagination">
-        <button type="button" class="pagination-btn pagination-prev" id="pagination-prev" aria-label="Previous page" disabled>&larr; Prev</button>
-        <div class="pagination-pages" id="pagination-pages">
-          <!-- Page numbers inserted dynamically -->
-        </div>
-        <button type="button" class="pagination-btn pagination-next" id="pagination-next" aria-label="Next page">Next &rarr;</button>
+      <!-- Link to full projects directory -->
+      <div class="projects-cta-row">
+        <a href="projects.html" class="btn btn-main">
+          <span>View All Projects Archive</span> &rarr;
+        </a>
       </div>
     </div>
   </section>

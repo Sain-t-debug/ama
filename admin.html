@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saint Portal — Project Manager & Uploader</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- ==========================================================================
+       1. PRIVATE GATEKEEPER / PASSCODE LOCK SCREEN
+       ========================================================================== -->
+  <div class="admin-gatekeeper" id="gatekeeper">
+    <div class="lock-card">
+      <div class="lock-icon-wrap">&#128274;</div>
+      <h1 class="lock-title" id="lock-title">Private Portal Locked</h1>
+      <p class="lock-subtitle" id="lock-subtitle">
+        Enter your secret master passcode to manage your portfolio projects.
+      </p>
+
+      <form class="lock-form" id="lock-form" autocomplete="off">
+        <div class="lock-input-group">
+          <label for="lock-pass">Master Passcode</label>
+          <input type="password" id="lock-pass" class="lock-input" placeholder="••••••••" required autofocus autocomplete="current-password">
+        </div>
+
+        <div class="lock-input-group" id="lock-confirm-group" style="display: none;">
+          <label for="lock-pass-confirm">Confirm Passcode</label>
+          <input type="password" id="lock-pass-confirm" class="lock-input" placeholder="••••••••" autocomplete="new-password">
+        </div>
+
+        <div class="lock-error" id="lock-error" role="alert"></div>
+
+        <button type="submit" class="lock-btn" id="lock-submit-btn">
+          <span>Unlock Portal</span> &rarr;
+        </button>
+      </form>
+
+      <p class="lock-footer-hint">
+        Saint's Private Portfolio Admin &bull; Stored locally with SHA-256 encryption.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. TOP BAR & NAVIGATION
+       ========================================================================== -->
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a href="index.html" class="admin-brand">
+        <span class="logo">{ }</span>
+        <div class="admin-brand-text">
+          <span class="admin-brand-name">Saint Portfolio</span>
+          <span class="admin-badge">Admin &bull; Project Uploader</span>
+        </div>
+      </a>
+
+      <div class="admin-actions">
+        <a href="index.html" target="_blank" class="admin-btn" title="Open public portfolio in a new tab">
+          <span>Live Site &#8599;</span>
+        </a>
+        <button type="button" class="admin-btn" id="btn-change-pass" title="Update master passcode">
+          <span>Passcode &#9881;</span>
+        </button>
+        <button type="button" class="admin-btn admin-btn-danger" id="btn-logout" title="Lock session">
+          <span>Lock &#128274;</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       3. MAIN ADMIN WORKSPACE
+       ========================================================================== -->
+  <main class="admin-container">
+    
+    <!-- Top Status Banner -->
+    <section class="admin-banner">
+      <div class="admin-banner-info">
+        <h2>Project Management &amp; Instant Deployment</h2>
+        <p>Easily upload, edit, or reorder your projects. Changes sync locally and can be baked into <code>index.html</code> with one click.</p>
+      </div>
+      <div class="admin-banner-stats">
+        <div class="stat-pill">
+          <span class="stat-pill-val project-count-val">3</span>
+          <span class="stat-pill-label">Total Projects</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-val" style="color: var(--admin-accent);">Active</span>
+          <span class="stat-pill-label">Sync Status</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Column Grid -->
+    <div class="admin-grid">
+
+      <!-- LEFT COLUMN: PROJECT UPLOAD & EDIT FORM -->
+      <section class="admin-panel">
+        <div class="admin-panel-header">
+          <h2 class="admin-panel-title">
+            <span>Upload New Project</span>
+          </h2>
+          <span class="admin-badge" id="form-mode-badge">Draft Mode</span>
+        </div>
+
+        <form id="project-form" class="project-form" novalidate>
+          <input type="hidden" id="p-id" value="">
+
+          <!-- Title & Mockup URL -->
+          <div class="form-row">
+            <div class="admin-form-group">
+              <label class="admin-label" for="p-title">
+                <span>Project Title <span class="req">*</span></span>
+              </label>
+              <input type="text" id="p-title" class="admin-input" placeholder="e.g. RideLine — Intercity Transit..." required>
+            </div>
+
+            <div class="admin-form-group">
+              <label class="admin-label" for="p-mock-title">
+                <span>Mockup Domain / App Name</span>
+              </label>
+              <input type="text" id="p-mock-title" class="admin-input" placeholder="e.g. rideline.app">
+            </div>
+          </div>
+
+          <!-- Category & Badge -->
+          <div class="form-row">
+            <div class="admin-form-group">
+              <label class="admin-label" for="p-category">
+                <span>Category Filter <span class="req">*</span></span>
+              </label>
+              <select id="p-category" class="admin-select" required>
+                <option value="fullstack">Full-Stack MERN</option>
+                <option value="ecommerce fullstack">E-Commerce &amp; Full-Stack</option>
+                <option value="saas fullstack">Real-Time SaaS &amp; Full-Stack</option>
+                <option value="ecommerce">E-Commerce Only</option>
+                <option value="saas">SaaS Only</option>
+                <option value="frontend">Frontend Application</option>
+              </select>
+            </div>
+
+            <div class="admin-form-group">
+              <label class="admin-label" for="p-badge">
+                <span>Card Badge Label</span>
+              </label>
+              <input type="text" id="p-badge" class="admin-input" placeholder="e.g. Featured Full-Stack, E-Commerce, SaaS">
+            </div>
+          </div>
+
+          <!-- Tech Stack Tags -->
+          <div class="admin-form-group">
+            <label class="admin-label" for="p-tags">
+              <span>Technologies / Tags</span>
+              <span class="tip">comma separated</span>
+            </label>
+            <input type="text" id="p-tags" class="admin-input" placeholder="e.g. MongoDB, Express, React, Node.js, WebSockets">
+          </div>
+
+          <!-- Image Upload / Dropzone -->
+          <div class="admin-form-group">
+            <label class="admin-label">
+              <span>Project Screenshot / Image</span>
+              <span class="tip">File upload or URL</span>
+            </label>
+
+            <div class="image-upload-box" id="image-drop-box">
+              <input type="file" id="image-file-input" accept="image/*">
+              <span class="upload-icon">&#128247;</span>
+              <p class="upload-text"><strong>Click to browse</strong> or drag &amp; drop an image here</p>
+              <p class="upload-hint">Automatically compressed for ultra-fast loading</p>
+            </div>
+
+            <div id="img-preview-wrap" class="image-preview-wrapper" style="display: none;">
+              <img id="img-preview-thumb" src="" alt="Selected Preview">
+              <button type="button" class="remove-img-btn" id="btn-remove-img" title="Remove image">&times;</button>
+            </div>
+
+            <input type="text" id="p-img-url" class="admin-input" style="margin-top: 8px;" placeholder="Or paste relative path: images/my-image.png or URL">
+          </div>
+
+          <!-- Desktop Detailed Description -->
+          <div class="admin-form-group">
+            <label class="admin-label" for="p-desc-desk">
+              <span>Detailed Description <span class="tip">(Desktop &amp; Tablets)</span></span>
+            </label>
+            <textarea id="p-desc-desk" class="admin-textarea" rows="3" placeholder="Full summary of platform capabilities, APIs, database architecture, and security..."></textarea>
+          </div>
+
+          <!-- Mobile Short Description -->
+          <div class="admin-form-group">
+            <label class="admin-label" for="p-desc-mob">
+              <span>Short Description <span class="tip">(Mobile Phones)</span></span>
+            </label>
+            <textarea id="p-desc-mob" class="admin-textarea" rows="2" placeholder="Concise 1-sentence punchy summary for compact phone view..."></textarea>
+          </div>
+
+          <!-- Links: Source & Demo -->
+          <div class="form-row">
+            <div class="admin-form-group">
+              <label class="admin-label" for="p-source-url">
+                <span>GitHub Source Link</span>
+              </label>
+              <input type="url" id="p-source-url" class="admin-input" placeholder="https://github.com/Sain-t-debug/...">
+            </div>
+
+            <div class="admin-form-group">
+              <label class="admin-label" for="p-demo-url">
+                <span>Demo Link <span class="tip">#contact or live URL</span></span>
+              </label>
+              <input type="text" id="p-demo-url" class="admin-input" placeholder="#contact or https://your-demo.app">
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="form-actions">
+            <button type="submit" class="admin-btn admin-btn-primary" id="form-submit-btn">
+              <span>Upload &amp; Save Project</span>
+            </button>
+            <button type="button" class="admin-btn" id="form-cancel-btn" style="display: none;">
+              <span>Cancel Edit</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- LIVE PREVIEW ACCORDION -->
+        <div class="preview-collapsible">
+          <div class="preview-collapsible-title">Live Preview (How it appears on your portfolio)</div>
+          
+          <div class="admin-card-mockup">
+            <div class="mockup-bar">
+              <span class="mock-dot red"></span>
+              <span class="mock-dot yellow"></span>
+              <span class="mock-dot green"></span>
+              <span class="mock-title" id="live-mock-title">project.app</span>
+              <span class="preview-badge" id="live-badge" style="position: static; margin-left: auto; font-size: 0.62rem;">Featured Full-Stack</span>
+            </div>
+            
+            <div class="admin-card-mockup-body">
+              <div style="margin-bottom: 14px;">
+                <img id="live-img" src="" alt="Live Preview" style="width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: none;">
+              </div>
+              <div class="project-tags" id="live-tags">
+                <span class="tag-sm">MongoDB</span>
+                <span class="tag-sm">Express</span>
+                <span class="tag-sm">React</span>
+                <span class="tag-sm">Node.js</span>
+              </div>
+              <h3 class="project-title" id="live-title" style="font-size: 1.15rem; margin-bottom: 8px;">Your Project Title</h3>
+              <p class="project-description" style="font-size: 0.82rem; margin-bottom: 14px;">
+                <span id="live-desc-desk">Desktop description will preview here.</span>
+                <br>
+                <small style="color: #666;">Mobile: <span id="live-desc-mob">Mobile description preview</span></small>
+              </p>
+              <div class="project-links">
+                <a href="#" class="link-btn" id="live-source" target="_blank"><span>View Source</span> &rarr;</a>
+                <a href="#contact" class="link-btn link-demo" id="live-demo"><span>Request Demo</span> &#8599;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT COLUMN: CURRENT PROJECTS MANAGER & DEPLOYMENT TOOLS -->
+      <section class="admin-panel">
+        <div class="admin-panel-header">
+          <h2 class="admin-panel-title">
+            <span>Portfolio Projects</span>
+            <span class="tag-count project-count-val">3</span>
+          </h2>
+        </div>
+
+        <!-- List of active projects -->
+        <div class="projects-manager-list" id="projects-manager-list">
+          <!-- Rendered dynamically by admin.js -->
+        </div>
+
+        <!-- Deployment & Sync Toolkit -->
+        <div class="tools-card">
+          <h3 class="tools-title">Deployment &amp; Backup Toolkit</h3>
+          <p class="tools-desc">
+            Since your site runs without a backend, you can download an updated <code>index.html</code> with all your projects already baked into the HTML, or copy the markup directly for GitHub / Vercel.
+          </p>
+
+          <div class="tools-btn-row">
+            <button type="button" class="admin-btn admin-btn-primary" id="btn-download-html" title="Download index.html with all projects baked in">
+              <span>Download Updated index.html &#128190;</span>
+            </button>
+            <button type="button" class="admin-btn" id="btn-copy-html" title="Copy raw HTML snippet of all cards">
+              <span>Copy Projects HTML &#128203;</span>
+            </button>
+            <button type="button" class="admin-btn" id="btn-export-json" title="Export projects to a JSON file">
+              <span>Export Backup (JSON) &#11015;</span>
+            </button>
+            <button type="button" class="admin-btn" id="btn-import-json" title="Import projects from a JSON file">
+              <span>Import Backup &#11014;</span>
+            </button>
+            <input type="file" id="json-file-input" accept=".json" style="display: none;">
+            <button type="button" class="admin-btn admin-btn-danger" id="btn-reset-defaults" title="Reset back to initial 3 portfolio projects">
+              <span>Reset to Defaults</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       4. CHANGE PASSCODE MODAL
+       ========================================================================== -->
+  <div class="admin-modal-backdrop" id="pass-modal" role="dialog" aria-modal="true">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3>Update Master Passcode</h3>
+        <button type="button" class="modal-close-btn" id="btn-close-modal" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="change-pass-form">
+        <div class="lock-input-group" style="margin-bottom: 12px;">
+          <label for="curr-pass">Current Passcode</label>
+          <input type="password" id="curr-pass" class="lock-input" required autocomplete="current-password">
+        </div>
+
+        <div class="lock-input-group" style="margin-bottom: 12px;">
+          <label for="new-pass">New Passcode</label>
+          <input type="password" id="new-pass" class="lock-input" required minlength="4" autocomplete="new-password">
+        </div>
+
+        <div class="lock-input-group" style="margin-bottom: 16px;">
+          <label for="new-pass-confirm">Confirm New Passcode</label>
+          <input type="password" id="new-pass-confirm" class="lock-input" required minlength="4" autocomplete="new-password">
+        </div>
+
+        <div class="lock-error" id="modal-error" style="margin-bottom: 14px;"></div>
+
+        <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+          Save New Passcode
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -204,47 +204,139 @@
   });
 })();
 
-// ---------- project category filter ----------
+// ---------- dynamic projects loader & category filter ----------
 (function () {
+  var grid = document.querySelector(".projects-grid");
+  var allTab = document.querySelector(".filter-tab[data-filter='all']");
+  var rawProjects = localStorage.getItem("saint_portfolio_projects");
+
+  function escapeHtml(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str);
+  }
+
+  if (rawProjects && grid) {
+    try {
+      var projects = JSON.parse(rawProjects);
+      if (Array.isArray(projects) && projects.length > 0) {
+        var html = projects.map(function (proj, idx) {
+          var gradientClass = "preview-gradient-" + ((idx % 3) + 1);
+          var tagsHtml = (proj.tags || "")
+            .split(",")
+            .map(function (t) { return t.trim(); })
+            .filter(Boolean)
+            .map(function (t) { return '              <span class="tag-sm">' + escapeHtml(t) + '</span>'; })
+            .join("\n");
+
+          var imgHtml = proj.image
+            ? '<div class="mockup-screen">\n                  <img src="' + escapeAttr(proj.image) + '" alt="' + escapeAttr(proj.title) + ' Preview" class="mockup-img" loading="lazy">\n                </div>'
+            : '<div class="mockup-content">\n                  <div class="mock-line line-header"></div>\n                  <div class="mock-line line-sub"></div>\n                  <div class="mock-cards-row">\n                    <div class="mock-mini-card"></div>\n                    <div class="mock-mini-card"></div>\n                  </div>\n                </div>';
+
+          var demoTarget = proj.demoUrl || "#contact";
+          var isContactDemo = demoTarget === "#contact" || demoTarget.indexOf("#") === 0;
+
+          return '        <!-- Dynamic Project ' + (idx + 1) + ' -->\n' +
+            '        <article class="project-card" data-category="' + escapeAttr(proj.category || "fullstack") + '">\n' +
+            '          <div class="project-image-wrapper">\n' +
+            '            <div class="project-preview ' + gradientClass + '">\n' +
+            '              <div class="preview-badge">' + escapeHtml(proj.badge || "Featured Work") + '</div>\n' +
+            '              <div class="mockup-window">\n' +
+            '                <div class="mockup-bar">\n' +
+            '                  <span class="mock-dot red"></span>\n' +
+            '                  <span class="mock-dot yellow"></span>\n' +
+            '                  <span class="mock-dot green"></span>\n' +
+            '                  <span class="mock-title">' + escapeHtml(proj.mockTitle || "project.app") + '</span>\n' +
+            '                </div>\n' +
+            '                ' + imgHtml + '\n' +
+            '              </div>\n' +
+            '            </div>\n' +
+            '          </div>\n' +
+            '          <div class="project-info">\n' +
+            '            <div class="project-tags">\n' +
+            tagsHtml + '\n' +
+            '            </div>\n' +
+            '            <h3 class="project-title">' + escapeHtml(proj.title) + '</h3>\n' +
+            '            <p class="project-description">\n' +
+            '              <span class="text-desktop">' + escapeHtml(proj.descDesktop || "") + '</span>\n' +
+            '              <span class="text-mobile">' + escapeHtml(proj.descMobile || proj.descDesktop || "") + '</span>\n' +
+            '            </p>\n' +
+            '            <div class="project-links">\n' +
+            '              <a href="' + escapeAttr(proj.sourceUrl || "https://github.com/Sain-t-debug") + '" target="_blank" rel="noopener noreferrer" class="link-btn">\n' +
+            '                <span>View Source</span> &rarr;\n' +
+            '              </a>\n' +
+            '              <a href="' + escapeAttr(demoTarget) + '" ' + (isContactDemo ? 'class="link-btn link-demo" data-project="' + escapeAttr(proj.title) + '"' : 'target="_blank" rel="noopener noreferrer" class="link-btn"') + '>\n' +
+            '                <span>' + (isContactDemo ? 'Request Demo' : 'Live Demo') + '</span> &#8599;\n' +
+            '              </a>\n' +
+            '            </div>\n' +
+            '          </div>\n' +
+            '        </article>';
+        }).join("\n\n");
+
+        grid.innerHTML = html;
+        if (allTab) {
+          allTab.textContent = "All Projects (" + projects.length + ")";
+        }
+      }
+    } catch (e) {
+      console.warn("Could not load dynamic projects:", e);
+    }
+  }
+
+  // Bind filter tabs
   var filterTabs = document.querySelectorAll(".filter-tab");
   var projectCards = document.querySelectorAll(".project-card");
-  if (!filterTabs.length || !projectCards.length) return;
+  if (filterTabs.length && projectCards.length) {
+    filterTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        filterTabs.forEach(function (t) {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
 
-  filterTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      filterTabs.forEach(function (t) {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
+        var filter = tab.getAttribute("data-filter");
+        projectCards.forEach(function (card) {
+          var category = card.getAttribute("data-category") || "";
+          if (filter === "all" || category.indexOf(filter) !== -1) {
+            card.classList.remove("is-filtered-out");
+          } else {
+            card.classList.add("is-filtered-out");
+          }
+        });
       });
-      tab.classList.add("active");
-      tab.setAttribute("aria-selected", "true");
+    });
+  }
 
-      var filter = tab.getAttribute("data-filter");
-      projectCards.forEach(function (card) {
-        var category = card.getAttribute("data-category") || "";
-        if (filter === "all" || category.indexOf(filter) !== -1) {
-          card.classList.remove("is-filtered-out");
-        } else {
-          card.classList.add("is-filtered-out");
+  // Bind demo request buttons
+  var demoBtns = document.querySelectorAll(".link-demo[data-project]");
+  var subjectInput = document.getElementById("subject");
+  if (demoBtns.length && subjectInput) {
+    demoBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var project = btn.getAttribute("data-project");
+        if (project) {
+          subjectInput.value = "Demo Request: " + project;
         }
       });
     });
-  });
-})();
+  }
 
-// ---------- pre-fill subject on request demo click ----------
-(function () {
-  var demoBtns = document.querySelectorAll(".link-demo[data-project]");
-  var subjectInput = document.getElementById("subject");
-  if (!demoBtns.length || !subjectInput) return;
-
-  demoBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var project = btn.getAttribute("data-project");
-      if (project) {
-        subjectInput.value = "Demo Request: " + project;
-      }
-    });
+  // Secret shortcut for Saint: Ctrl + Shift + A to open admin portal
+  window.addEventListener("keydown", function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
+      e.preventDefault();
+      window.location.href = "admin.html";
+    }
   });
 })();
 

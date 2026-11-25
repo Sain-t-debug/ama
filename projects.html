@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>All Projects & Case Studies — Adeoye Muhammed Awwal (Saint)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Nav -->
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#hero" class="brand" aria-label="Saint Home"><span class="logo">{ }</span><span class="brand-name">Saint</span></a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#skills" class="hide-sm">Skills</a>
+    <a href="index.html#projects" class="hide-sm">Featured</a>
+    <a href="projects.html" class="cta" aria-current="page">Projects</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="projects-page-hero">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 24px;">
+        <span class="section-eyebrow">// 03. FULL DIRECTORY &amp; ARCHIVE</span>
+        <h1 class="section-title">All Projects &amp; <span class="serif">Case Studies</span></h1>
+        <p class="section-desc">
+          <span class="text-desktop">A comprehensive catalog of full-stack MERN systems, real-time web applications, APIs, and client storefronts built with modern standards.</span>
+          <span class="text-mobile">Full-stack MERN systems, real-time apps, and APIs built with clean code.</span>
+        </p>
+      </div>
+
+      <div class="archive-stats-row">
+        <div class="archive-stat-item">
+          <span class="archive-stat-num">6+</span>
+          <span class="archive-stat-label">Production &amp; Showcase Projects</span>
+        </div>
+        <div class="archive-stat-item">
+          <span class="archive-stat-num">MERN</span>
+          <span class="archive-stat-label">Full-Stack Core Specialization</span>
+        </div>
+        <div class="archive-stat-item">
+          <span class="archive-stat-num">100%</span>
+          <span class="archive-stat-label">Responsive &amp; Production-Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects Directory Section -->
+  <main class="section" id="archive-section" style="padding-top: 60px;">
+    <div class="container">
+
+      <!-- Search Toolbar -->
+      <div class="projects-toolbar">
+        <div class="project-search-wrapper">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input type="text" id="archive-search-input" class="project-search-input" placeholder="Search by project name, tech (React, MongoDB, Socket.io)..." aria-label="Search all projects">
+          <button type="button" id="archive-clear-btn" class="search-clear-btn" aria-label="Clear search" title="Clear search" style="display: none;">&times;</button>
+        </div>
+
+        <div class="projects-toolbar-actions">
+          <a href="index.html#projects" class="all-projects-link" title="Return to main portfolio">
+            &larr; <span>Back to Main Page</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="project-filter-tabs" role="tablist" aria-label="Filter archive projects">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Projects (<span id="archive-total-count">6</span>)</button>
+        <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack MERN</button>
+        <button class="filter-tab" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+        <button class="filter-tab" data-filter="saas" role="tab" aria-selected="false">Real-Time SaaS</button>
+        <button class="filter-tab" data-filter="api" role="tab" aria-selected="false">APIs &amp; Microservices</button>
+      </div>
+
+      <!-- Live Status Bar -->
+      <div class="projects-status-bar" id="archive-status-bar" aria-live="polite">
+        <span class="status-count-text" id="archive-count-text">Showing 1–3 of 6 projects</span>
+        <button type="button" class="btn-reset-filters" id="archive-reset-filters" style="display: none;">Reset Filters</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="archive-grid">
+
+        <!-- Project 1: RideLine -->
+        <article class="project-card" data-category="fullstack" data-title="RideLine — Intercity Transit & Live Freight Tracking">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-1">
+              <div class="preview-badge">Featured Full-Stack</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">rideline.app</span>
+                </div>
+                <div class="mockup-screen">
+                  <img src="images/rideline.png" alt="RideLine Platform Preview" class="mockup-img" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">MongoDB</span>
+              <span class="tag-sm">Express</span>
+              <span class="tag-sm">React</span>
+              <span class="tag-sm">Node.js</span>
+              <span class="tag-sm">Leaflet / OSM</span>
+              <span class="tag-sm">JWT Auth</span>
+            </div>
+            <h3 class="project-title">RideLine &mdash; Intercity Transit &amp; Live Freight Tracking</h3>
+            <p class="project-description">
+              A comprehensive logistics and travel platform engineered with MERN architecture. Facilitates intercity passenger seat reservations, commercial freight consignment booking, real-time vehicle dispatch workflows, and live GPS map tracking.
+            </p>
+            <ul class="project-features-list">
+              <li>OpenStreetMap &amp; Leaflet integration for live transit telemetry and driver route tracing.</li>
+              <li>Role-based access control (RBAC) across passenger, driver, and administrative roles.</li>
+              <li>Atomic database transactions protecting seat inventory and cargo space allocations.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="index.html#contact" class="link-btn link-demo" data-project="RideLine Transit &amp; Freight">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Adorne By Heeba -->
+        <article class="project-card" data-category="ecommerce fullstack" data-title="Adorne By Heeba — Luxury Jewelry Storefront & Seller Portal">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-2">
+              <div class="preview-badge">E-Commerce</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">adornebyheeba.com</span>
+                </div>
+                <div class="mockup-screen">
+                  <img src="images/abh.png" alt="Adorne By Heeba Storefront Preview" class="mockup-img" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">MongoDB</span>
+              <span class="tag-sm">Express</span>
+              <span class="tag-sm">React</span>
+              <span class="tag-sm">Node.js</span>
+              <span class="tag-sm">REST APIs</span>
+              <span class="tag-sm">Admin CMS</span>
+            </div>
+            <h3 class="project-title">Adorne By Heeba &mdash; Luxury Jewelry Storefront &amp; Seller Portal</h3>
+            <p class="project-description">
+              An artisanal jewelry commerce application designed with catalog browsing, dynamic price filtering, persistent cart and wishlist state synchronization, and an administrative seller portal for product and order fulfillment.
+            </p>
+            <ul class="project-features-list">
+              <li>Multi-tiered filtering system allowing customers to sort by gemstone, metal purity, and price.</li>
+              <li>Secure seller dashboard for stock level adjustments, image asset uploads, and sales audits.</li>
+              <li>Manual bank transfer payment verification flow with receipt upload and admin reconciliation.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="index.html#contact" class="link-btn link-demo" data-project="Adorne By Heeba Storefront">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: TaskPilot -->
+        <article class="project-card" data-category="saas fullstack" data-title="TaskPilot — Real-Time Kanban Workflow">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-3">
+              <div class="preview-badge">Productivity SaaS</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">taskpilot-workspace.io</span>
+                </div>
+                <div class="mockup-content mock-kanban-board">
+                  <div class="kanban-col">
+                    <div class="kanban-col-header"><span class="k-dot red"></span>To Do <span class="k-count">2</span></div>
+                    <div class="kanban-card">
+                      <span class="k-tag">API</span>
+                      <p>Rate Limiter Middleware</p>
+                    </div>
+                    <div class="kanban-card">
+                      <span class="k-tag">UI</span>
+                      <p>Drag Handles</p>
+                    </div>
+                  </div>
+                  <div class="kanban-col">
+                    <div class="kanban-col-header"><span class="k-dot yellow"></span>In Progress <span class="k-count">1</span></div>
+                    <div class="kanban-card active-card">
+                      <span class="k-tag">Socket.io</span>
+                      <p>Live Board Sync</p>
+                      <div class="k-pulse-indicator"><span class="k-live-dot"></span> Syncing</div>
+                    </div>
+                  </div>
+                  <div class="kanban-col">
+                    <div class="kanban-col-header"><span class="k-dot green"></span>Done <span class="k-count">3</span></div>
+                    <div class="kanban-card done-card">
+                      <span class="k-tag">DB</span>
+                      <p>Audit Collections</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">MERN Stack</span>
+              <span class="tag-sm">WebSockets</span>
+              <span class="tag-sm">Socket.io</span>
+              <span class="tag-sm">Tailwind CSS</span>
+              <span class="tag-sm">Agile</span>
+            </div>
+            <h3 class="project-title">TaskPilot &mdash; Real-Time Kanban Workflow</h3>
+            <p class="project-description">
+              A collaborative agile project management board for engineering teams featuring drag-and-drop task movement, real-time board synchronization via WebSockets, activity change feeds, and priority tagging.
+            </p>
+            <ul class="project-features-list">
+              <li>Sub-second multi-client state synchronization via WebSocket event broadcasting.</li>
+              <li>Optimistic UI reordering for fluid, instantaneous user interaction.</li>
+              <li>Project-level activity audit logging tracking card transitions and team member assignments.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="index.html#contact" class="link-btn link-demo" data-project="TaskPilot Kanban Board">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: DevPulse -->
+        <article class="project-card" data-category="fullstack saas" data-title="DevPulse — Developer Knowledge Hub & Discussion Platform">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-1">
+              <div class="preview-badge">Community Platform</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">devpulse-community.dev</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="mock-line line-header" style="width: 70%;"></div>
+                  <div class="mock-line line-sub" style="width: 90%;"></div>
+                  <div class="mock-cards-row">
+                    <div class="mock-mini-card" style="display: flex; align-items: center; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #888;">
+                      // Thread: MERN Auth Best Practices
+                    </div>
+                  </div>
+                  <div class="mock-cards-row">
+                    <div class="mock-mini-card" style="display: flex; align-items: center; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #aaa;">
+                      &gt; 24 Answers &bull; 89 Upvotes
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">MongoDB</span>
+              <span class="tag-sm">Express</span>
+              <span class="tag-sm">React</span>
+              <span class="tag-sm">Node.js</span>
+              <span class="tag-sm">Markdown</span>
+              <span class="tag-sm">JWT</span>
+            </div>
+            <h3 class="project-title">DevPulse &mdash; Developer Knowledge Hub &amp; Discussion Platform</h3>
+            <p class="project-description">
+              A community discussion forum built for software developers, featuring markdown code editing with syntax highlighting, nested discussion trees, tag discovery, and an upvote reputation system.
+            </p>
+            <ul class="project-features-list">
+              <li>Hierarchical nested comment replies with depth limits and lazy pagination.</li>
+              <li>Markdown editor supporting inline code blocks, copy-to-clipboard, and live preview.</li>
+              <li>Full-text search indexing across question titles, body content, and technology tags.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="index.html#contact" class="link-btn link-demo" data-project="DevPulse Discussion Platform">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5: SwiftSend -->
+        <article class="project-card" data-category="api fullstack" data-title="SwiftSend — Transactional Mailer & Webhook Engine">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-2">
+              <div class="preview-badge">Backend &amp; APIs</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">api.swiftsend-service.net</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="mock-line line-header" style="width: 45%;"></div>
+                  <div class="mock-cards-row">
+                    <div class="mock-mini-card" style="display: flex; flex-direction: column; justify-content: center; padding: 8px 12px;">
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #2fd35a;">● 200 OK &bull; 42ms</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: #777;">POST /v1/messages/dispatch</span>
+                    </div>
+                    <div class="mock-mini-card" style="display: flex; flex-direction: column; justify-content: center; padding: 8px 12px;">
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #fff;">Queue: 0 pending</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: #777;">Redis Workers: Active</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">Node.js</span>
+              <span class="tag-sm">Express</span>
+              <span class="tag-sm">Redis</span>
+              <span class="tag-sm">BullMQ</span>
+              <span class="tag-sm">REST API</span>
+              <span class="tag-sm">Rate Limiting</span>
+            </div>
+            <h3 class="project-title">SwiftSend &mdash; Transactional Mailer &amp; Webhook Engine</h3>
+            <p class="project-description">
+              A high-throughput backend microservice designed for reliable transactional email delivery, webhook event dispatching, and queue scheduling with exponential backoff retries.
+            </p>
+            <ul class="project-features-list">
+              <li>Redis-backed queue architecture supporting delayed tasks and dead-letter queue isolation.</li>
+              <li>Sliding window rate-limiting middleware to guard downstream service limits.</li>
+              <li>HMAC SHA-256 payload signing for verified webhook consumption.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="index.html#contact" class="link-btn link-demo" data-project="SwiftSend Mailer &amp; Webhooks">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6: FinEdge -->
+        <article class="project-card" data-category="saas fullstack" data-title="FinEdge — Multi-Currency Invoicing & Expense Analytics">
+          <div class="project-image-wrapper">
+            <div class="project-preview preview-gradient-3">
+              <div class="preview-badge">FinTech SaaS</div>
+              <div class="mockup-window">
+                <div class="mockup-bar">
+                  <span class="mock-dot red"></span>
+                  <span class="mock-dot yellow"></span>
+                  <span class="mock-dot green"></span>
+                  <span class="mock-title">finedge-ledger.io</span>
+                </div>
+                <div class="mockup-content">
+                  <div class="mock-line line-header" style="width: 60%;"></div>
+                  <div class="mock-cards-row">
+                    <div class="mock-mini-card" style="display: flex; flex-direction: column; justify-content: center; padding: 8px 12px;">
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #888;">Monthly Invoiced</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #fff; font-weight: 500;">$14,280.00</span>
+                    </div>
+                    <div class="mock-mini-card" style="display: flex; flex-direction: column; justify-content: center; padding: 8px 12px;">
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: #888;">Paid Rate</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #2fd35a; font-weight: 500;">96.4%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag-sm">React</span>
+              <span class="tag-sm">Chart.js</span>
+              <span class="tag-sm">Express</span>
+              <span class="tag-sm">MongoDB</span>
+              <span class="tag-sm">PDFKit</span>
+              <span class="tag-sm">MERN</span>
+            </div>
+            <h3 class="project-title">FinEdge &mdash; Multi-Currency Invoicing &amp; Expense Analytics</h3>
+            <p class="project-description">
+              A financial management dashboard allowing independent contractors and agencies to generate branded PDF invoices, track monthly business expenses, and visualize cashflow trends across multiple currencies.
+            </p>
+            <ul class="project-features-list">
+              <li>Automated PDF invoice generation with downloadable links and email dispatch.</li>
+              <li>Interactive cashflow charts built with Chart.js and date range filtering.</li>
+              <li>Real-time currency conversion with historical exchange rate caching.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Sain-t-debug" target="_blank" rel="noopener noreferrer" class="link-btn">
+                <span>View Source</span> &rarr;
+              </a>
+              <a href="index.html#contact" class="link-btn link-demo" data-project="FinEdge Invoicing Dashboard">
+                <span>Request Demo</span> &#8599;
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Empty State -->
+      <div class="projects-empty-state" id="archive-empty-state" style="display: none;">
+        <div class="empty-state-icon">&#128269;</div>
+        <h3>No matching projects found</h3>
+        <p>No projects match your current search query or filter. Try keywords like <button type="button" class="empty-tag-suggestion" data-suggest="React">React</button>, <button type="button" class="empty-tag-suggestion" data-suggest="MongoDB">MongoDB</button>, <button type="button" class="empty-tag-suggestion" data-suggest="Redis">Redis</button>, or clear your search.</p>
+        <button type="button" class="btn btn-outline" id="archive-empty-reset">Reset Search &amp; Filters</button>
+      </div>
+
+      <!-- Archive Pagination Controls -->
+      <div class="projects-pagination" id="archive-pagination" aria-label="Archive pagination">
+        <button type="button" class="pagination-btn pagination-prev" id="archive-prev-btn" aria-label="Previous page" disabled>&larr; Prev</button>
+        <div class="pagination-pages" id="archive-pages-container">
+          <!-- Dynamic page buttons -->
+        </div>
+        <button type="button" class="pagination-btn pagination-next" id="archive-next-btn" aria-label="Next page">Next &rarr;</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CTA Banner Section -->
+  <section class="section section-dark" style="text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.06);">
+    <div class="container" style="max-width: 720px;">
+      <span class="section-eyebrow">// WORK TOGETHER</span>
+      <h2 class="section-title">Interested in building <span class="serif">together?</span></h2>
+      <p class="section-desc" style="margin-bottom: 32px;">
+        I am currently available for full-time junior developer roles, remote opportunities, and select contract projects.
+      </p>
+      <div class="actions" style="margin-top: 0;">
+        <a href="index.html#contact" class="btn btn-main">Get In Touch</a>
+        <a href="mailto:muhammedawwal069@gmail.com" class="btn">Email Me Directly</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <span class="brand"><span class="logo">{ }</span><span class="brand-name">Saint</span></span>
+        <p class="footer-tagline">
+          Junior Web Developer &bull; Adeoye Muhammed Awwal
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Main Portfolio &rarr;</a>
+        <a href="#archive-section">Back to Top &uarr;</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        &copy; <span id="current-year"></span> Adeoye Muhammed Awwal (Saint). Built with precision &amp; vanilla standards.
+      </p>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+</body>
+</html>

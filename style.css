@@ -427,13 +427,120 @@ h1 .serif { display: block; font-size: 1.08em; }
 }
 
 /* ---------- projects section ---------- */
+.projects-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.project-search-wrapper {
+  position: relative;
+  flex: 1 1 340px;
+  max-width: 620px;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888888;
+  pointer-events: none;
+  font-size: 0.95rem;
+}
+
+.project-search-input {
+  width: 100%;
+  padding: 13px 44px 13px 48px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 300;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.project-search-input::placeholder {
+  color: #727272;
+  font-weight: 300;
+}
+
+.project-search-input:focus {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.search-clear-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+.projects-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.all-projects-link {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.all-projects-link:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.14);
+}
+
 .project-filter-tabs {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 36px;
+  margin-bottom: 20px;
 }
 
 .filter-tab {
@@ -462,6 +569,89 @@ h1 .serif { display: block; font-size: 1.08em; }
   box-shadow: 0 4px 18px rgba(255, 255, 255, 0.15);
 }
 
+/* Status Bar */
+.projects-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding: 4px 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: #888888;
+}
+
+.status-count-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-reset-filters {
+  background: none;
+  border: none;
+  color: #a8a8a8;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.76rem;
+  padding: 3px 6px;
+  transition: color 0.2s;
+}
+
+.btn-reset-filters:hover {
+  color: #ffffff;
+}
+
+/* Empty State */
+.projects-empty-state {
+  text-align: center;
+  padding: 60px 24px;
+  background: #080808;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  margin-bottom: 32px;
+}
+
+.empty-state-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  opacity: 0.65;
+}
+
+.projects-empty-state h3 {
+  font-size: 1.3rem;
+  font-weight: 400;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+.projects-empty-state p {
+  color: #8c8c8c;
+  max-width: 520px;
+  margin: 0 auto 22px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.empty-tag-suggestion {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f0f0f0;
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  margin: 0 3px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.empty-tag-suggestion:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
 .projects-grid {
   display: flex;
   flex-direction: column;
@@ -478,8 +668,140 @@ h1 .serif { display: block; font-size: 1.08em; }
   transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 
-.project-card.is-filtered-out {
+.project-card.is-filtered-out,
+.project-card.is-paginated-out {
   display: none !important;
+}
+
+/* Pagination Controls */
+.projects-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  padding: 9px 20px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d0d0d0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-num-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: #8c8c8c;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.page-num-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.page-num-btn.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 3px 12px rgba(255, 255, 255, 0.2);
+}
+
+.pagination-ellipsis {
+  padding: 0 4px;
+  color: #666;
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Feature bullets for detailed showcase */
+.project-features-list {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  color: #9e9e9e;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.project-features-list li {
+  margin-bottom: 6px;
+}
+
+/* Dedicated Projects Showcase Page Hero & Stats */
+.projects-page-hero {
+  padding: 135px 0 55px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05), transparent 70%), #000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.archive-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.archive-stat-item {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.archive-stat-num {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  margin-bottom: 4px;
+}
+
+.archive-stat-label {
+  font-size: 0.82rem;
+  color: #8c8c8c;
+  line-height: 1.4;
 }
 
 .project-card:hover {
@@ -1191,6 +1513,14 @@ h1 .serif { display: block; font-size: 1.08em; }
   .project-preview { min-height: 220px; padding: 24px 16px; }
   .mockup-window { max-width: 100%; }
   .footer-content { flex-direction: column; align-items: flex-start; gap: 16px; }
+
+  .projects-toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .project-search-wrapper { max-width: 100%; }
+  .all-projects-link { width: 100%; justify-content: center; }
+  .projects-status-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .projects-pagination { gap: 6px; margin-top: 36px; padding-top: 20px; }
+  .pagination-btn { padding: 8px 14px; font-size: 0.74rem; }
+  .page-num-btn { min-width: 32px; height: 32px; font-size: 0.74rem; }
 }
 
 /* ---------- small phones ---------- */

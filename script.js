@@ -244,6 +244,7 @@
 
           var demoTarget = proj.demoUrl || "#contact";
           var isContactDemo = demoTarget === "#contact" || demoTarget.indexOf("#") === 0;
+          var siteTarget = proj.liveUrl || proj.websiteUrl || (proj.mockTitle ? ("https://" + proj.mockTitle) : "https://rideline.app");
 
           return '        <!-- Featured Project ' + (idx + 1) + ' -->\n' +
             '        <article class="project-card" data-category="' + escapeAttr(proj.category || "fullstack") + '">\n' +
@@ -271,6 +272,9 @@
             '              <span class="text-mobile">' + escapeHtml(proj.descMobile || proj.descDesktop || "") + '</span>\n' +
             '            </p>\n' +
             '            <div class="project-links">\n' +
+            '              <a href="' + escapeAttr(siteTarget) + '" target="_blank" rel="noopener noreferrer" class="btn btn-project-site">\n' +
+            '                <span>Live Website</span> &#8599;\n' +
+            '              </a>\n' +
             '              <a href="' + escapeAttr(proj.sourceUrl || "https://github.com/Sain-t-debug") + '" target="_blank" rel="noopener noreferrer" class="link-btn">\n' +
             '                <span>View Source</span> &rarr;\n' +
             '              </a>\n' +

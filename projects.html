@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>All Projects & Case Studies — Adeoye Muhammed Awwal (Saint)</title>
+  <title>All Projects &amp; Case Studies — Adeoye Muhammed Awwal (Saint)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
 
       <div class="archive-stats-row">
         <div class="archive-stat-item">
-          <span class="archive-stat-num">6+</span>
+          <span class="archive-stat-num" id="archive-stat-projects">2</span>
           <span class="archive-stat-label">Production &amp; Showcase Projects</span>
         </div>
         <div class="archive-stat-item">
@@ -49,7 +49,7 @@
     </div>
   </header>
 
-  <!-- Projects Directory hlhkgjolhfkfkhSection -->
+  <!-- Projects Directory Section -->
   <main class="section" id="archive-section" style="padding-top: 60px;">
     <div class="container">
 
@@ -57,7 +57,7 @@
       <div class="projects-toolbar">
         <div class="project-search-wrapper">
           <span class="search-icon" aria-hidden="true">&#128269;</span>
-          <input type="text" id="archive-search-input" class="project-search-input" placeholder="Search by project name, tech (React, MongoDB, Socket.io)..." aria-label="Search all projects">
+          <input type="text" id="archive-search-input" class="project-search-input" placeholder="Search by project name or tech (React, MongoDB, Leaflet)..." aria-label="Search all projects">
           <button type="button" id="archive-clear-btn" class="search-clear-btn" aria-label="Clear search" title="Clear search" style="display: none;">&times;</button>
         </div>
 
@@ -70,24 +70,26 @@
 
       <!-- Filter Tabs -->
       <div class="project-filter-tabs" role="tablist" aria-label="Filter archive projects">
-        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Projects (<span id="archive-total-count">6</span>)</button>
-        <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack MERN</button>
-        <button class="filter-tab" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
-        <button class="filter-tab" data-filter="saas" role="tab" aria-selected="false">Real-Time SaaS</button>
-        <button class="filter-tab" data-filter="api" role="tab" aria-selected="false">APIs &amp; Microservices</button>
+        <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Projects (<span id="archive-total-count">2</span>)</button>
+        <button type="button" class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack MERN</button>
+        <button type="button" class="filter-tab" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+        <!-- Add these back when you have matching cards:
+        <button type="button" class="filter-tab" data-filter="saas" role="tab" aria-selected="false">Real-Time SaaS</button>
+        <button type="button" class="filter-tab" data-filter="api" role="tab" aria-selected="false">APIs &amp; Microservices</button>
+        -->
       </div>
 
       <!-- Live Status Bar -->
       <div class="projects-status-bar" id="archive-status-bar" aria-live="polite">
-        <span class="status-count-text" id="archive-count-text">Showing all 6 projects</span>
+        <span class="status-count-text" id="archive-count-text">Showing all 2 projects</span>
         <button type="button" class="btn-reset-filters" id="archive-reset-filters" style="display: none;">Reset Filters</button>
       </div>
 
       <!-- Projects Grid -->
-      < class="projects-grid" id="archive-grid">
+      <div class="projects-grid" id="archive-grid">
 
         <!-- Project 1: RideLine -->
-        <article class="project-card" data-category="fullstack" data-title="RideLine — Intercity Transit & Live Freight Tracking">
+        <article class="project-card" data-category="fullstack" data-title="RideLine — Intercity Transit &amp; Live Freight Tracking">
           <div class="project-image-wrapper">
             <div class="project-preview preview-gradient-1">
               <div class="preview-badge">Featured Full-Stack</div>
@@ -139,7 +141,7 @@
         </article>
 
         <!-- Project 2: Adorne By Heeba -->
-        <article class="project-card" data-category="ecommerce fullstack" data-title="Adorne By Heeba — Luxury Jewelry Storefront & Seller Portal">
+        <article class="project-card" data-category="ecommerce fullstack" data-title="Adorne By Heeba — Luxury Jewelry Storefront &amp; Seller Portal">
           <div class="project-image-wrapper">
             <div class="project-preview preview-gradient-2">
               <div class="preview-badge">E-Commerce</div>
@@ -190,17 +192,18 @@
           </div>
         </article>
 
-        <!-- Project 3: TaskPilot -->
-        
+        <!-- Add new projects here. Copy a card above, change data-category
+             (fullstack, ecommerce, saas, api), data-title, and the content.
+             Then update the counts (2) in the stats row, the "All Projects"
+             tab, and the status bar, and re-add the matching filter tab. -->
 
-        <!-- Project 4: DevPulse -->
-      
+      </div><!-- /#archive-grid -->
 
       <!-- Empty State -->
       <div class="projects-empty-state" id="archive-empty-state" style="display: none;">
         <div class="empty-state-icon">&#128269;</div>
         <h3>No matching projects found</h3>
-        <p>No projects match your current search query or filter. Try keywords like <button type="button" class="empty-tag-suggestion" data-suggest="React">React</button>, <button type="button" class="empty-tag-suggestion" data-suggest="MongoDB">MongoDB</button>, <button type="button" class="empty-tag-suggestion" data-suggest="Redis">Redis</button>, or clear your search.</p>
+        <p>No projects match your current search query or filter. Try keywords like <button type="button" class="empty-tag-suggestion" data-suggest="React">React</button>, <button type="button" class="empty-tag-suggestion" data-suggest="MongoDB">MongoDB</button>, <button type="button" class="empty-tag-suggestion" data-suggest="Leaflet">Leaflet</button>, or clear your search.</p>
         <button type="button" class="btn btn-outline" id="archive-empty-reset">Reset Search &amp; Filters</button>
       </div>
 
